@@ -26,6 +26,7 @@
     <p class="eyebrow">NJIT · Information Technology (Web Applications)</p>
     <h1>I build apps people use, <br>and ship them with automated pipelines.</h1>
     <p class="lede">IT student seeking <strong>Summer 2027 internships</strong> in AI automation, DevOps and web engineering. Every project below links to its code or a live site.</p>
+    <p class="target"><strong>Target role:</strong> AI automation / DevOps intern: building small AI-backed features and shipping them through tested, automated deployments.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#projects">View work ↓</a>
       <a class="btn" href="https://github.com/ACW900" target="_blank" rel="noopener">GitHub</a>
@@ -45,20 +46,23 @@
         <div class="card-top tint-blue">
           <span class="date">Nov 2026</span>
           <h3>Save Point</h3>
-          <p class="sub">Web app with accounts and role-based access</p>
+          <p class="sub">Web app with accounts, roles and a patch-notes assistant</p>
         </div>
         <div class="card-body">
+          <p class="status">Case study in progress · RAG feature is a first working version</p>
           <dl class="meta">
-            <dt>For</dt><dd>Players keeping a list of their saved games</dd>
-            <dt>Ships via</dt><dd>Issue → branch → pull request, with CI on every merge</dd>
+            <dt>For</dt><dd>Returning players catching up on what changed in a game</dd>
+            <dt>Ships via</dt><dd>Docker container behind Caddy (HTTPS), with CI on every pull request</dd>
           </dl>
           <ul>
+            <li><strong>New:</strong> ask what changed in Deadlock. The app imports 5 official patch notes, finds matching passages with SQLite full-text search, and has a model (Groq, gpt-oss-20b) answer only from those passages, with links to each source. Meaning-based (vector) search is next.</li>
             <li>Python (FastAPI) app with signup, login, logout and a private dashboard backed by SQLite.</li>
             <li>Member/admin permissions enforced on the server, not just in the UI, with automated tests for allowed and denied requests.</li>
             <li>Each feature planned in a SPEC file and delivered through its own reviewed pull request.</li>
           </ul>
-          <p class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Testing</span><span>CI</span></p>
+          <p class="tags"><span>Python</span><span>FastAPI</span><span>SQLite FTS5</span><span>RAG</span><span>Docker</span><span>Testing</span></p>
           <div class="card-actions">
+            <a class="btn btn-small btn-primary" href="https://savepoint.acw33firstliveproj.online/ask" target="_blank" rel="noopener">Live demo</a>
             <a class="btn btn-small" href="https://github.com/ACW900/IS373_APPSTUDIO" target="_blank" rel="noopener">Code</a>
           </div>
         </div>
@@ -72,6 +76,7 @@
           <p class="sub">QA and production environments with rollback</p>
         </div>
         <div class="card-body">
+          <p class="status">Case study in progress</p>
           <dl class="meta">
             <dt>For</dt><dd>Shipping a site safely, without manual deploys</dd>
             <dt>Ships via</dt><dd>GitHub Actions → GHCR → SSH deploy → Caddy (HTTPS)</dd>
@@ -117,6 +122,7 @@
           <p class="sub">Game deals web app · full stack, group project</p>
         </div>
         <div class="card-body">
+          <p class="status">Case study in progress</p>
           <dl class="meta">
             <dt>For</dt><dd>Gamers hunting for the best price on a game</dd>
             <dt>Ships via</dt><dd>Three Linux VMs: web, database and central logging</dd>
@@ -204,7 +210,7 @@
     <div class="in-progress">
       <h3>In progress</h3>
       <ul>
-        <li><strong>Save Point patch-notes assistant</strong> (Nov – Dec 2026): a retrieval-augmented question answering feature that answers from official game patch notes and cites its sources. <em>Planned, not built yet.</em></li>
+        <li><strong>Save Point patch-notes assistant, next steps</strong> (Dec 2026): meaning-based vector search compared against today's keyword search, and an evaluation of 5 test questions. <em>First version is live; these parts are in progress.</em></li>
         <li><strong>Remote 3D printing</strong>: a Raspberry Pi 5 that sends jobs to a Monoprice mini 3D printer. <em>In progress.</em></li>
       </ul>
     </div>
