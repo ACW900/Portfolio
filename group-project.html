@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Content System · Alex Wiemer</title>
+<meta name="description" content="Case study (in progress): an IS373 team project to build a shared content system, with my contribution so far.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">Alex Wiemer</a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap case">
+
+  <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
+
+  <header class="case-head">
+    <p class="eyebrow">Case study · Team project (2 people) · Nov – Dec 2026</p>
+    <h1>Group content system</h1>
+    <p class="lede">A shared tool that helps a reader compare sources and see what's missing. Planning is done; the build hasn't started yet.</p>
+    <p class="status">In progress · planning stage</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/ACW900/IS373-Group-Project" target="_blank" rel="noopener">Team record (plan)</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Team</dt><dd>Me and a classmate</dd></div>
+      <div><dt>Course</dt><dd>IS 373, NJIT</dd></div>
+      <div><dt>Status</dt><dd>Plan written; choosing between two ideas</dd></div>
+    </dl>
+  </header>
+
+  <section aria-labelledby="brief">
+    <h2 id="brief">The brief</h2>
+    <p>Build one shared, hosted content workflow that solves a real reader's problem. It has to do more than a chatbot: for example, compare several sources, or have a person review content before it's published. Every part has an owner and a different reviewer.</p>
+  </section>
+
+  <section aria-labelledby="ideas">
+    <h2 id="ideas">Two candidate ideas</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Idea 1 (mine)</th><th>Idea 2 (my teammate's)</th></tr></thead>
+        <tbody>
+          <tr><td>What it is</td><td>Common-exam note checker: compares students' notes against a common exam's topic list and shows which topics are covered, by which notes, and which aren't covered at all</td><td>Book research assistant: answers questions using only books the reader owns, citing book, chapter and passage</td></tr>
+          <tr><td>Reader</td><td>A student in a multi-section course with one shared exam</td><td>A reader researching across several books</td></tr>
+          <tr><td>Why it matters</td><td>Each section's professor covers the material a little differently, so notes miss topics that still appear on the exam</td><td>Checking what each book actually says is slow, and a general chatbot can invent quotes</td></tr>
+          <tr><td>Starting point</td><td>Builds on a note-sharing design from an earlier UX course</td><td>Uses public-domain books for a public demo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We haven't picked one yet. The plan below is written for Idea 1.</p>
+  </section>
+
+  <section aria-labelledby="plan">
+    <h2 id="plan">The plan (Idea 1)</h2>
+    <ul>
+      <li><strong>Sources:</strong> a sample exam topic list and four sets of notes that we write ourselves and label as samples, so no classmate's real work is used.</li>
+      <li><strong>Workflow:</strong> import → clean and remove duplicates → split notes by topic → match each exam topic to the notes that cover it → a person can mark a match as wrong → coverage report.</li>
+      <li><strong>Matching:</strong> meaning-based (vector) matching, with keyword matching as the baseline to compare against.</li>
+      <li><strong>Tests written before building:</strong> 5 cases, including one topic deliberately missing from every set of notes, so the "gap" report has a known right answer.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="role">
+    <h2 id="role">My contribution so far</h2>
+    <ul>
+      <li>Proposed Idea 1 and the common-exam angle.</li>
+      <li>Set up the shared repository and the team record.</li>
+      <li>Drafted the full plan for Idea 1: workflow, approach comparison, 5 user stories, the test cases, and a proposed owner/reviewer split.</li>
+    </ul>
+    <p>My teammate proposed Idea 2, wrote its case and copyright limits, and reviewed the plan. I used Claude (an AI assistant) to help draft the plan from our decisions.</p>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">What's next</h2>
+    <p>Pick one idea, confirm who owns and reviews each part, then build the first working path. This page will be updated with what we built, how it was checked, and exactly which parts were mine.</p>
+  </section>
+
+  <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Alex Wiemer · Built with plain HTML and CSS, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+</body>
+</html>
