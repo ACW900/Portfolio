@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save Point Patch-Notes Assistant · Alex Wiemer</title>
+<meta name="description" content="Case study: a hosted retrieval-augmented (RAG) assistant that answers questions about game patch notes from official sources, with citations.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">Alex Wiemer</a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap case">
+
+  <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
+
+  <header class="case-head">
+    <p class="eyebrow">Case study · Individual project · Nov – Dec 2026</p>
+    <h1>Save Point patch-notes assistant</h1>
+    <p class="lede">A question-answering feature that only answers from official patch notes and shows exactly where each answer came from.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://savepoint.acw33firstliveproj.online/ask" target="_blank" rel="noopener">Try the live app</a>
+      <a class="btn" href="https://github.com/ACW900/IS373_APPSTUDIO" target="_blank" rel="noopener">Code</a>
+      <a class="btn" href="https://github.com/ACW900/IS373-individual-record" target="_blank" rel="noopener">Full project record</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo: plan, design, testing, deployment</dd></div>
+      <div><dt>Stack</dt><dd>Python, FastAPI, SQLite FTS5, Groq (gpt-oss-20b), Docker, Caddy</dd></div>
+      <div><dt>Status</dt><dd>First version live; vector search in progress</dd></div>
+    </dl>
+  </header>
+
+  <section aria-labelledby="problem">
+    <h2 id="problem">The problem</h2>
+    <p>Players coming back to a game after a break don't know what changed. Patch notes are long lists spread across many posts, and a general chatbot will happily make up a number or a date.</p>
+    <p><strong>Goal:</strong> ask "Did Celeste's Shining Wonder get weaker?" and get an answer built only from the real patch notes, with a link to every line it used, or an honest "the notes don't cover that."</p>
+  </section>
+
+  <section aria-labelledby="sources">
+    <h2 id="sources">Sources</h2>
+    <p>Five official patch notes for the game <em>Deadlock</em>, published by Valve on Steam (Aug 12 – Nov 4, 2026). Each has a stable ID (S01–S05), date, and link back to the original. The app imports them from Steam's public news feed; short passages are shown with a link to the source.</p>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <ol class="steps">
+      <li><strong>Import.</strong> Fetch the five posts, store the original text and a content fingerprint. Importing again changes nothing; an edited post replaces its old pieces.</li>
+      <li><strong>Chunk.</strong> Split each patch into one piece per hero or item (for example <code>S05-C04</code> = Celeste in the Nov 4 patch), so one hero's changes stay together.</li>
+      <li><strong>Search.</strong> Find the 4 best-matching pieces with SQLite full-text search (BM25 ranking, hero name weighted higher).</li>
+      <li><strong>Answer.</strong> Send only those pieces to the model, with the rule: use only these, cite them, or say they don't cover it. If search finds nothing, the model isn't called at all.</li>
+      <li><strong>Cite.</strong> Every passage links to its stored piece and to the original Steam post.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="choices">
+    <h2 id="choices">Choices and alternatives</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Decision</th><th>Chose</th><th>Instead of</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Search</td><td>Keyword search first</td><td>Vector (meaning) search</td><td>A baseline I can measure against. Vectors come next, compared on the same test questions.</td></tr>
+          <tr><td>Database</td><td>SQLite, inside the app</td><td>A separate vector or graph database</td><td>Five short documents don't need another server. A graph fits relationships; my questions are about one hero at a time.</td></tr>
+          <tr><td>Chunks</td><td>One per hero per patch</td><td>Fixed 500-character pieces</td><td>Fixed pieces can cut a hero's changes in half.</td></tr>
+          <tr><td>Model</td><td>Groq, gpt-oss-20b</td><td>Larger paid models</td><td>Free tier covers a demo; short cited answers don't need a big model.</td></tr>
+          <tr><td>Hosting</td><td>My own server, Docker behind Caddy (HTTPS)</td><td>A managed host</td><td>Reuses the server and pipeline I already built; the API key stays on the server.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="checks">
+    <h2 id="checks">Checks and results</h2>
+    <ul>
+      <li><strong>Supported question</strong> (live): "Did Celeste's Shining Wonder get weaker?" found the two Celeste pieces and answered yes, citing both. Every number matched the patch notes. It missed one supporting change (a cooldown increase).</li>
+      <li><strong>Unanswerable question</strong> (live): "When is the next patch coming out?" found nothing, so it said "The imported patch notes don't cover that" without calling the model.</li>
+      <li><strong>Five test questions:</strong> search returned the expected pieces first for all five (expected answers were written down before running).</li>
+      <li><strong>Automated tests:</strong> 13 checks run on every pull request (repeat import, changed and empty sources, no-evidence case, limits, admin-only pages).</li>
+      <li><strong>Hosting:</strong> HTTPS, data survives a restart, import isn't reachable from the web, admin pages refuse visitors.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>Keyword search misses paraphrases that don't share words with the patch notes. That's what vector search is for.</li>
+      <li>The model can leave out relevant lines or add a judgment ("overall weaker"). The passages are always shown so a reader can check.</li>
+      <li>Small on purpose: 5 sources, 20 questions per visitor per day.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="role">
+    <h2 id="role">My role</h2>
+    <p>I planned the project, picked the game, sources and tools, wrote the test questions and expected answers, reviewed and ran the tests, and deployed and checked it on my server. I used Claude (an AI assistant) as a coding assistant to write much of the code.</p>
+  </section>
+
+  <section aria-labelledby="next">
+    <h2 id="next">What's next</h2>
+    <p>Add vector search and compare it with keyword search on the same five questions, then have a classmate try supported and unsupported questions and fix what they find.</p>
+  </section>
+
+  <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Alex Wiemer · Built with plain HTML and CSS, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+</body>
+</html>
