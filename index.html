@@ -14,6 +14,7 @@
     <a class="brand" href="#top">Alex Wiemer</a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
+      <a href="#case-studies">Case studies</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -50,7 +51,7 @@
           <p class="sub">Web app with accounts, roles and a patch-notes assistant</p>
         </div>
         <div class="card-body">
-          <p class="status">Case study in progress · RAG feature is a first working version</p>
+          <p class="status"><a href="save-point-rag.html">Read the case study →</a> · RAG feature is a first working version</p>
           <dl class="meta">
             <dt>For</dt><dd>Returning players catching up on what changed in a game</dd>
             <dt>Ships via</dt><dd>Docker container behind Caddy (HTTPS), with CI on every pull request</dd>
@@ -77,7 +78,7 @@
           <p class="sub">IS373 team project with a classmate</p>
         </div>
         <div class="card-body">
-          <p class="status">Placeholder · case study and my contribution coming at Release</p>
+          <p class="status"><a href="group-project.html">Read the case study →</a> · planning stage</p>
           <dl class="meta">
             <dt>Stage</dt><dd>Plan done; building now</dd>
             <dt>My part so far</dt><dd>Set up the shared repository and drafted the plan (workflow, user stories, test cases) for one of our two candidate ideas</dd>
@@ -237,12 +238,33 @@
     </div>
   </section>
 
+  <section id="case-studies" class="wrap case-studies">
+    <div class="section-head">
+      <h2>Case studies</h2>
+      <p>The full story behind two projects.</p>
+    </div>
+    <div class="cs-grid">
+      <a class="cs-card" href="save-point-rag.html">
+        <span class="date">Individual · Nov – Dec 2026</span>
+        <h3>Save Point patch-notes assistant</h3>
+        <p>A question-answering app that only answers from official game patch notes and links every line it used. How it works, the choices I made, how I checked it, and its limits.</p>
+        <span class="cs-more">Read the case study →</span>
+      </a>
+      <a class="cs-card" href="group-project.html">
+        <span class="date">Team of 2 · Nov – Dec 2026 · in progress</span>
+        <h3>Group content system</h3>
+        <p>A shared tool to compare sources and show what's missing. Our two candidate ideas, the plan, and my contribution so far.</p>
+        <span class="cs-more">Read the case study →</span>
+      </a>
+    </div>
+  </section>
+
   <section id="about" class="wrap about">
     <h2>About</h2>
     <div class="about-grid">
       <div>
         <p>I'm an Information Technology student at NJIT (Web Applications concentration), expected to graduate in Fall 2027.</p>
-        <p>I like building things people actually use and then making sure they keep working: tested, deployed automatically, and easy to roll back. I'm working toward AI automation and DevOps roles, and building my first AI-backed feature this semester.</p>
+        <p>I like building things people actually use and then making sure they keep working: tested, deployed automatically, and easy to roll back. I'm working toward AI automation and DevOps roles, and this semester I shipped my first AI-backed feature, the <a href="save-point-rag.html">Save Point patch-notes assistant</a>.</p>
         <p>Since 2022 I've worked as a cashier at ShopRite, where I serve 100+ customers per shift, troubleshoot the self-checkout registers, and train other cashiers to run them.</p>
       </div>
       <div class="skills">
