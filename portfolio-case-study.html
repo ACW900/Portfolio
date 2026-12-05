@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built This Portfolio · Alex Wiemer</title>
+<meta name="description" content="Case study: how I researched real job postings, chose a target role, and built an evidence-first portfolio, and how I checked it.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">Alex Wiemer</a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#case-studies">Case studies</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap case">
+
+  <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
+
+  <header class="case-head">
+    <p class="eyebrow">Case study · Individual project · Nov – Dec 2026</p>
+    <h1>How I built this portfolio</h1>
+    <p class="lede">I read real job postings first, picked the role I'm aiming for, and then built a site that puts proof of that work one click from the homepage.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="index.html">Open the portfolio</a>
+      <a class="btn" href="https://github.com/ACW900/Portfolio" target="_blank" rel="noopener">Code</a>
+      <a class="btn" href="https://github.com/ACW900/IS373-individual-record" target="_blank" rel="noopener">Full project record</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo: research, design, writing, checks</dd></div>
+      <div><dt>Stack</dt><dd>Plain HTML and CSS, GitHub Pages</dd></div>
+      <div><dt>Status</dt><dd>Live; peer review in progress</dd></div>
+    </dl>
+  </header>
+
+  <section aria-labelledby="target">
+    <h2 id="target">Target role and reader</h2>
+    <p><strong>Target:</strong> a summer 2027 internship in AI automation or DevOps: building small AI-backed features and shipping them through tested, automated deployments.</p>
+    <p><strong>Reader:</strong> a recruiter or hiring manager for that kind of internship, who skims and wants proof that I can build something <em>and</em> ship it.</p>
+  </section>
+
+  <section aria-labelledby="research">
+    <h2 id="research">Employer research</h2>
+    <p>On Nov 16, 2026 I read four real postings on the employers' own sites, across four kinds of roles: a forward deployed engineer role (OpenAI), an ML and DevOps internship (New York Life), a product engineer role (Anthropic) and an AI automation internship (Leidos). I wrote down three responsibilities from each in my own words. Four postings are a small sample, not proof of what the whole market wants.</p>
+    <p>The product engineer posting fit me best. For a first internship, I'm aiming at DevOps and AI automation roles as the way in, and building toward AI product work.</p>
+  </section>
+
+  <section aria-labelledby="evidence">
+    <h2 id="evidence">What employers ask for, and where I show it</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Employer responsibility</th><th>Where I show it</th></tr></thead>
+        <tbody>
+          <tr><td>Deploy AI/ML features to production with Python APIs (New York Life)</td><td><a href="save-point-rag.html">Save Point</a>: a FastAPI app with an AI answer feature, live over HTTPS in Docker behind Caddy, with CI on every pull request</td></tr>
+          <tr><td>Turn fuzzy user pain points into shippable features (Anthropic)</td><td><a href="save-point-rag.html#problem">Save Point</a>: returning players don't know what changed, so I built a tool that answers only from the official patch notes and cites them</td></tr>
+          <tr><td>Build evaluations to measure quality (Anthropic)</td><td><a href="save-point-rag.html#checks">Save Point checks</a>: 5 test questions with answers written down before running; <a href="group-project.html#checks">Coverage</a>: a synthetic test set with a hand count</td></tr>
+          <tr><td>Keep systems reliable with automation and monitoring (New York Life)</td><td><a href="index.html#projects">CI/CD pipeline</a>: tests, a smoke test, a health check and automatic rollback on every deploy</td></tr>
+          <tr><td>Work inside a team and ship together (OpenAI)</td><td><a href="group-project.html#mine">Coverage</a>: a two-person project with an owner and a different reviewer for every part</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="choices">
+    <h2 id="choices">Choices and alternatives</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Decision</th><th>Chose</th><th>Instead of</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Layout</td><td>Evidence-first: short intro, then project cards with live demo and code links</td><td>Story-first: a long intro about my path, projects further down</td><td>My reader skims. Live demos and code need to be one click from the homepage.</td></tr>
+          <tr><td>Project cards</td><td>Each card says who it's for and how it ships</td><td>A list of technologies</td><td>The roles I'm aiming for care about both: building for a user and deploying it.</td></tr>
+          <tr><td>Case studies</td><td>A separate page per project with the same headings</td><td>One long page</td><td>A reader can jump straight to problem, choices, checks or limits on any project.</td></tr>
+          <tr><td>Tools</td><td>Plain HTML and CSS on GitHub Pages</td><td>A site builder or framework</td><td>Free, fast, nothing to break, and the whole site is readable code.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="checks">
+    <h2 id="checks">Checks and results</h2>
+    <ul>
+      <li><strong>Links</strong> (Dec 2): every link on the homepage and both case studies, 14 in all, opened correctly.</li>
+      <li><strong>Keyboard only</strong> (Dec 2, Edge): Tab reached every link top to bottom with a visible focus outline, and Enter opened a case study.</li>
+      <li><strong>Phone</strong> (Dec 2): readable without zooming and no sideways scrolling, on my own phone and an emulated Pixel 10.</li>
+      <li><strong>Honesty check:</strong> every claim is something I actually built and checked. Planned work is labeled planned. I removed a minor I don't officially have.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="review">
+    <h2 id="review">Peer review and what changed</h2>
+    <p><em>Planned: a classmate tries to find my target role and one piece of evidence for it without help. I'll fix what they get stuck on, have them try again, and link the GitHub issue here.</em></p>
+  </section>
+
+  <section aria-labelledby="ai">
+    <h2 id="ai">How I used AI</h2>
+    <p>I used Claude (an AI assistant) to help draft page text and code from my own project records and answers, and to run the link check. I did the employer research, chose the target role and the layout, approved the wording, and did the keyboard and phone checks myself.</p>
+  </section>
+
+  <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Alex Wiemer · Built with plain HTML and CSS, hosted on GitHub Pages.</p>
+  </div>
+</footer>
+
+</body>
+</html>
