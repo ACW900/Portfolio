@@ -57,7 +57,7 @@
             <dt>Ships via</dt><dd>Docker container behind Caddy (HTTPS), with CI on every pull request</dd>
           </dl>
           <ul>
-            <li><strong>New:</strong> ask what changed in Deadlock. The app imports 5 official patch notes, finds matching passages with SQLite full-text search, and has a model (Groq, gpt-oss-20b) answer only from those passages, with links to each source. Meaning-based (vector) search is next.</li>
+            <li><strong>New:</strong> ask what changed in Deadlock. The app imports 5 official patch notes, finds matching passages with SQLite full-text search, and has a model (Groq, gpt-oss-20b) answer only from those passages, with links to each source. Vector (meaning) search with Gemini embeddings is built and compared against keyword search on 5 test questions; it goes live after peer testing.</li>
             <li>Python (FastAPI) app with signup, login, logout and a private dashboard backed by SQLite.</li>
             <li>Member/admin permissions enforced on the server, not just in the UI, with automated tests for allowed and denied requests.</li>
             <li>Each feature planned in a SPEC file and delivered through its own reviewed pull request.</li>
@@ -233,7 +233,7 @@
     <div class="in-progress">
       <h3>In progress</h3>
       <ul>
-        <li><strong>Save Point patch-notes assistant, next steps</strong> (Dec 2026): meaning-based vector search compared against today's keyword search, and an evaluation of 5 test questions. <em>First version is live; these parts are in progress.</em></li>
+        <li><strong>Save Point patch-notes assistant, next steps</strong> (Dec 2026): put the answer fixes and vector search live, then finish the classmate test and retest. <em>Built and tested on my computer and in CI; not live yet.</em></li>
         <li><strong>Remote 3D printing</strong>: a Raspberry Pi 5 that sends jobs to a Monoprice mini 3D printer. <em>In progress.</em></li>
       </ul>
     </div>
