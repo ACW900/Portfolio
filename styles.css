@@ -180,3 +180,18 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
   .grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; }
 }
+
+/* Featured project in the hero (one click to try it) */
+.feature { margin: 8px 0 24px; padding: 22px 24px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; box-shadow: var(--shadow); max-width: 720px; }
+.feature-label { margin: 0 0 6px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.feature h2 { font-size: 1.4rem; margin: 0 0 8px; }
+.feature p { margin: 0 0 12px; }
+.feature-try { color: var(--muted); font-size: .95rem; }
+.btn-big { padding: 13px 24px; font-size: 1.05rem; }
+.more-links { color: var(--muted); font-size: .95rem; margin: 0; }
+.more-work { margin: 40px 0 8px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.more-work h2 { font-size: 1.2rem; margin-bottom: 8px; }
+@media (max-width: 720px) {
+  .feature { padding: 18px 16px; }
+  .feature .btn-big { flex: 1 1 100%; text-align: center; }
+}

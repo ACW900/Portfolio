@@ -33,6 +33,7 @@
       <a class="btn" href="https://github.com/ACW900/IS373_APPSTUDIO" target="_blank" rel="noopener">Code</a>
       <a class="btn" href="https://github.com/ACW900/IS373-individual-record" target="_blank" rel="noopener">Full project record</a>
     </div>
+    <p class="feature-try">No sign-up needed. Example question: <q>Did Celeste's Shining Wonder get weaker?</q></p>
     <dl class="facts">
       <div><dt>Role</dt><dd>Solo: plan, design, testing, deployment</dd></div>
       <div><dt>Stack</dt><dd>Python, FastAPI, SQLite FTS5, Gemini embeddings, Groq (gpt-oss-20b), Docker, Caddy</dd></div>
@@ -69,9 +70,9 @@
         <thead><tr><th>Decision</th><th>Chose</th><th>Instead of</th><th>Why</th></tr></thead>
         <tbody>
           <tr><td>Search</td><td>Keyword search first, then vectors added and compared</td><td>Vectors only</td><td>Keyword is a baseline I can measure against. Vectors were then tested on the same five questions (results below).</td></tr>
-          <tr><td>Vector or graph</td><td>Vectors</td><td>A knowledge graph</td><td>My questions are about one hero or item at a time, not chains of relationships, so a graph adds work without helping. Vectors help when a question uses different words than the notes.</td></tr>
+          <tr><td>Vector or graph</td><td>Vectors</td><td>A knowledge graph</td><td>My questions are about one hero or item at a time, not chains of relationships, so a graph adds work without helping. Vectors help when a question uses different words than the notes. A graph is the next thing I want to test (see What's next).</td></tr>
           <tr><td>Embedding model</td><td>Google Gemini <code>gemini-embedding-001</code> (768 numbers per piece)</td><td>A local embedding model</td><td>A local model would make the container heavier and slower on my small server. The free tier is enough for 31 pieces.</td></tr>
-          <tr><td>Vector storage</td><td>A plain SQLite table, compared in Python</td><td>The sqlite-vec extension or a vector database</td><td>With about 30 pieces, comparing every vector is instant and there's nothing extra to install on the server.</td></tr>
+          <tr><td>Vector storage</td><td>A plain SQLite table, compared in Python</td><td>The sqlite-vec extension or a vector database</td><td>With about 30 pieces, comparing every vector is instant. Vectors live in the same SQLite file as the rest of the app, so there is no separate vector server to run, secure or back up.</td></tr>
           <tr><td>Database</td><td>SQLite, inside the app</td><td>A separate vector or graph database</td><td>Five short documents don't need another server. A graph fits relationships; my questions are about one hero at a time.</td></tr>
           <tr><td>Chunks</td><td>One per hero per patch</td><td>Fixed 500-character pieces</td><td>Fixed pieces can cut a hero's changes in half.</td></tr>
           <tr><td>Model</td><td>Groq, gpt-oss-20b</td><td>Larger paid models</td><td>Free tier covers a demo; short cited answers don't need a big model.</td></tr>
@@ -148,7 +149,18 @@
   <section aria-labelledby="next">
     <h2 id="next">What's next</h2>
     <p>Finish the peer test and retest, deploy the answer fixes and vector search, and rerun the two answer checks on the live app. Then add test questions worded differently from the notes (for example "Which heroes got slower?") to see where vectors help.</p>
+    <p><strong>Later:</strong> build a small knowledge graph from the notes (heroes, items and stats as nodes, each linked to its source passage) and compare it with vectors on questions that cover many heroes at once. Not started.</p>
   </section>
+
+  <aside class="more-work">
+    <h2>More of my work</h2>
+    <p><strong>Coverage: an AI job finder</strong> (team project). Compares a resume with real job postings and quotes the posting behind every missing skill.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://coverage.trifffling.com" target="_blank" rel="noopener">Try Coverage</a>
+      <a class="btn" href="group-project.html">Case study</a>
+      <a class="btn" href="https://savepoint.acw33firstliveproj.online/ask" target="_blank" rel="noopener">Try Save Point again</a>
+    </div>
+  </aside>
 
   <p class="crumb"><a href="index.html#case-studies">← All case studies</a></p>
 </main>
