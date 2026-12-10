@@ -41,6 +41,22 @@
     </dl>
   </header>
 
+  <aside class="tldr" aria-label="In 30 seconds">
+    <h2>In 30 seconds</h2>
+    <dl>
+      <div><dt>Problem</dt><dd>Players coming back to a game don't know what changed, and a general chatbot makes up numbers.</dd></div>
+      <div><dt>What it does</dt><dd>Answers only from 5 official patch notes. Every claim links to the passage behind it, so you can check it.</dd></div>
+      <div><dt>How I checked it</dt><dd>5 test questions with the right passages written down before running. Keyword search 5/5, vector search 4/5, both together 5/5.</dd></div>
+      <div><dt>My part</dt><dd>I planned it, chose the sources and tools, wrote the tests, and deployed it on my own server. Claude (an AI assistant) wrote much of the code.</dd></div>
+    </dl>
+    <p><a class="btn btn-primary" href="https://savepoint.acw33firstliveproj.online/ask" target="_blank" rel="noopener">Try it now</a></p>
+  </aside>
+
+  <figure class="shot wide">
+    <img src="images/save-point-answer.jpg" width="750" height="550" alt="Save Point's answer to 'Did Celeste's Shining Wonder get weaker?': Yes, with the two patch passages it used, S02-C03 and S05-C04, listed below the answer.">
+    <figcaption>The live app answering "Did Celeste's Shining Wonder get weaker?" (Dec 9). The answer cites S02-C03 and S05-C04, and both passages are shown below it.</figcaption>
+  </figure>
+
   <section aria-labelledby="problem">
     <h2 id="problem">The problem</h2>
     <p>Players coming back to a game after a break don't know what changed. Patch notes are long lists spread across many posts, and a general chatbot will happily make up a number or a date.</p>

@@ -195,3 +195,17 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
   .feature { padding: 18px 16px; }
   .feature .btn-big { flex: 1 1 100%; text-align: center; }
 }
+
+/* Screenshot of the working app, and the 30-second summary on case studies */
+.shot { margin: 18px 0 0; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+.shot figcaption { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+.shot.wide { margin: 8px 0 32px; max-width: 760px; }
+.tldr { margin: 8px 0 24px; padding: 20px 22px; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; max-width: 760px; }
+.tldr h2 { font-size: 1.2rem; margin-bottom: 10px; }
+.tldr dl { margin: 0 0 14px; display: grid; gap: 8px; }
+.tldr dl div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; }
+.tldr dt { font-weight: 700; }
+.tldr dd { margin: 0; }
+.tldr p { margin: 0; }
+@media (max-width: 720px) { .tldr dl div { grid-template-columns: 1fr; gap: 2px; } }
